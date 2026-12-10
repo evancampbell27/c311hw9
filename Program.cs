@@ -1,18 +1,25 @@
 ﻿using System;
 using System.Threading;
 
-public class HW8_1
+public class HW8_2
 {
     public static void Main()
     {
-        First first;
-        Last last;
-        HW.println("------HW8-1-----");
-        first = new First();
-        last = new Last();
+        First[] first = new First[15];
+        Last[] last = new Last[15];
+
+        HW.println("------HW8-2-----");
+        for (int i = 0; i < 15; i++) {
+            first[i] = new First(); 
+            last[i] = new Last(); 
+        }
         HW.println("Start");
-        (new Thread(new ThreadStart(last.run))).Start();
-        (new Thread(new ThreadStart(first.run))).Start();
+        for (int i = 0; i < 15; i++)
+        {
+            (new Thread(new ThreadStart(last[i].run))).Start();
+            (new Thread(new ThreadStart(first[i].run))).Start();
+        }
+        
         HW.println("Finish");
         Console.ReadKey();
     }
