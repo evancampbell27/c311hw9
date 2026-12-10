@@ -1,17 +1,18 @@
 ﻿using System;
 using System.Threading;
 
-public class HW8_2
+public class HW8_3
 {
     public static void Main()
     {
+        object sharedLock = new object();
         First[] first = new First[15];
         Last[] last = new Last[15];
 
-        HW.println("------HW8-2-----");
+        HW.println("------HW8-3-----");
         for (int i = 0; i < 15; i++) {
-            first[i] = new First(); 
-            last[i] = new Last(); 
+            first[i] = new First(sharedLock); 
+            last[i] = new Last(sharedLock); 
         }
         HW.println("Start");
         for (int i = 0; i < 15; i++)
@@ -28,29 +29,48 @@ public class HW8_2
 
 class First
 {
+    private object sharedLock;
+
+    public First(object sharedLock)
+    {
+        this.sharedLock = sharedLock;
+    }
+    
     public void run()
     {
-        // CHANGE THIS OUTPUT TO YOUR NAME
-        HW.print("E");
-        HW.print("v");
-        HW.print("a");
-        HW.println("n");
+        lock (sharedLock)
+        {
+            HW.print("E");
+            HW.print("v");
+            HW.print("a");
+            HW.println("n");
+        }
+        
     }
 }
 
 class Last
 {
+    private object sharedLock;
+
+    public Last(object sharedLock)
+    {
+        this.sharedLock = sharedLock;
+    }
     public void run()
     {
-        // CHANGE THIS OUTPUT TO YOUR NAME
-        HW.print("C");
-        HW.print("a");
-        HW.print("m");
-        HW.print("p");
-        HW.print("b");
-        HW.print("e");
-        HW.print("l");
-        HW.println("l");
+        lock (sharedLock)
+        {
+            HW.print("C");
+            HW.print("a");
+            HW.print("m");
+            HW.print("p");
+            HW.print("b");
+            HW.print("e");
+            HW.print("l");
+            HW.println("l");
+        }
+        
     }
 }
 
